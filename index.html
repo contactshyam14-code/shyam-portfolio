@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shyam Gopal | Supply Chain Portfolio</title>
+<meta name="description" content="Supply chain and sourcing professional — strategic sourcing, should-cost modeling, SAP/Ariba, demand planning, and SC analytics."/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --slate:#1C2333;--slate-mid:#243044;--slate-light:#2E3D56;--slate-border:#3A4B63;
+  --amber:#D4851A;--amber-light:#E8A93A;--amber-pale:#FDF3E3;
+  --steel:#4A6080;--steel-light:#6B82A0;
+  --offwhite:#F4F6F9;--white:#FFFFFF;
+  --text-primary:#1C2333;--text-mid:#3A4B63;--text-muted:#6B82A0;
+  --rule:#D0D8E4;
+  --green:#2D7D52;--green-pale:#EAF5EE;
+}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--offwhite);color:var(--text-primary);font-size:14px;line-height:1.6}
+a{text-decoration:none}
+
+/* NAV */
+nav{background:var(--slate);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--amber)}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-monogram{width:34px;height:34px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--slate)}
+.nav-name{color:#fff;font-size:14px;font-weight:500}
+.nav-title{color:var(--steel-light);font-size:10px;letter-spacing:0.06em;text-transform:uppercase}
+.nav-links{display:flex;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.55);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:0 14px;height:60px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s}
+.nav-links a:hover{color:var(--amber-light);border-bottom-color:var(--amber-light)}
+
+/* HERO */
+.hero{background:var(--slate);padding:60px 40px 0}
+.hero-inner{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+.hero-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.hero h1{font-size:34px;font-weight:600;color:#fff;line-height:1.15;margin-bottom:6px}
+.hero-sub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:18px;border-left:3px solid var(--amber);padding-left:12px}
+.hero-desc{color:rgba(255,255,255,0.65);font-size:13px;line-height:1.75;margin-bottom:24px;max-width:520px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.btn-amber{background:var(--amber);color:var(--slate);padding:10px 22px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;display:inline-block}
+.btn-amber:hover{background:var(--amber-light)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.65);padding:10px 22px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:border-color 0.2s,color 0.2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.kpi-strip{background:var(--slate-light);border:1px solid var(--slate-border);padding:20px}
+.kpi-strip-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel-light);margin-bottom:14px;border-bottom:1px solid var(--slate-border);padding-bottom:8px}
+.kpi-items{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kpi-val{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:500;color:var(--amber-light);line-height:1}
+.kpi-label{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:4px}
+.kpi-delta{font-size:10px;color:#4ecb8a;font-family:'IBM Plex Mono',monospace;margin-top:2px}
+.hero-tabs{display:flex;border-top:1px solid var(--slate-border);margin-top:36px}
+.hero-tab{flex:1;padding:11px 10px;text-align:center;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);border-right:1px solid var(--slate-border)}
+.hero-tab:last-child{border-right:none}
+.hero-tab.active{background:var(--amber);color:var(--slate);font-weight:600}
+
+/* SECTIONS */
+section{padding:56px 40px}
+.sec-header{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.sec-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);background:var(--amber-pale);padding:3px 10px;border:1px solid rgba(212,133,26,0.25)}
+.sec-title{font-size:20px;font-weight:600;color:var(--slate)}
+
+/* SCOR */
+.scor-section{background:var(--slate)}
+.scor-section .sec-title{color:#fff}
+.scor-section .sec-tag{background:rgba(212,133,26,0.15);border-color:rgba(212,133,26,0.3)}
+.scor-section .sec-header{border-bottom-color:var(--slate-border)}
+.scor-wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--slate-border)}
+.scor-col{background:var(--slate-mid);padding:18px 14px}
+.scor-col-head{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.scor-col-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--slate-border)}
+.scor-item{font-size:11px;color:rgba(255,255,255,0.6);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:6px}
+.scor-item::before{content:'';width:4px;height:4px;background:var(--amber);border-radius:50%;flex-shrink:0}
+.scor-proficiency{margin-top:10px;display:flex;align-items:center;gap:8px}
+.scor-bar-bg{flex:1;height:3px;background:var(--slate-border)}
+.scor-bar-fill{height:3px;background:var(--amber)}
+.scor-pct{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--amber)}
+
+/* CERTS */
+.certs-section{background:var(--offwhite)}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert-card{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--amber);padding:18px}
+.cert-icon{width:34px;height:34px;background:var(--amber-pale);border:1px solid rgba(212,133,26,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:var(--amber);font-size:17px}
+.cert-name{font-size:13px;font-weight:600;color:var(--slate);margin-bottom:4px}
+.cert-body{font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.55}
+.cert-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;background:var(--green-pale);color:var(--green);border:1px solid rgba(45,125,82,0.2)}
+.cert-badge.ip{background:#FDF3E3;color:#854F0B;border-color:rgba(133,79,11,0.2)}
+
+/* PROJECTS */
+.projects-section{background:var(--white)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj-featured{grid-column:1/-1;background:var(--slate);padding:26px;display:grid;grid-template-columns:1fr 260px;gap:28px}
+.proj-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber-light);margin-bottom:6px}
+.proj-title{font-size:17px;font-weight:600;color:#fff;margin-bottom:8px}
+.proj-desc{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:14px}
+.proj-metrics{display:flex;gap:20px}
+.pm-val{font-family:'IBM Plex Mono',monospace;font-size:17px;color:var(--amber-light)}
+.pm-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:2px}
+.proj-stack{background:var(--slate-light);border:1px solid var(--slate-border);padding:14px}
+.proj-stack-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel-light);margin-bottom:8px}
+.tech-pill{display:inline-block;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.65);padding:4px 9px;font-size:11px;margin:2px}
+.proj-card{background:var(--offwhite);border:1px solid var(--rule);padding:20px}
+.proj-card .proj-tag{color:var(--amber)}
+.proj-card .proj-title{color:var(--slate);font-size:14px}
+.proj-card .proj-desc{color:var(--text-mid);font-size:12px}
+.proj-card .pm-val{color:var(--amber)}
+.proj-card .pm-label{color:var(--text-muted)}
+
+/* EXPERIENCE */
+.exp-section{background:var(--offwhite)}
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:'';position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--rule)}
+.tl-item{position:relative;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--rule)}
+.tl-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tl-dot{position:absolute;left:-26px;top:6px;width:9px;height:9px;background:var(--amber);border:2px solid var(--offwhite)}
+.tl-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2px}
+.tl-company{font-size:15px;font-weight:600;color:var(--slate)}
+.tl-period{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-muted);background:var(--white);border:1px solid var(--rule);padding:2px 8px;white-space:nowrap}
+.tl-role{font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;font-weight:500}
+.tl-tier{font-size:11px;color:var(--text-muted);margin-bottom:10px}
+.tl-points{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 24px}
+.tl-points li{font-size:12px;color:var(--text-mid);padding:4px 0;padding-left:13px;position:relative;border-bottom:1px solid var(--rule)}
+.tl-points li::before{content:'▸';position:absolute;left:0;color:var(--amber);font-size:10px}
+.tl-points.single{grid-template-columns:1fr}
+
+/* SKILLS */
+.skills-section{background:var(--slate)}
+.skills-section .sec-title{color:#fff}
+.skills-section .sec-header{border-bottom-color:var(--slate-border)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill-group{background:var(--slate-mid);border:1px solid var(--slate-border);padding:18px}
+.skill-group-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--slate-border)}
+.skill-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.skill-row:last-child{border-bottom:none}
+.skill-name{font-size:12px;color:rgba(255,255,255,0.75)}
+.skill-bar-wrap{display:flex;align-items:center;gap:8px;width:130px}
+.skill-bar-bg{flex:1;height:2px;background:var(--slate-border)}
+.skill-bar-fill{height:2px;background:var(--amber)}
+.skill-pct{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--steel-light);min-width:28px;text-align:right}
+
+/* CONTACT */
+.contact-section{background:var(--offwhite)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.contact-card{background:var(--slate);padding:26px}
+.contact-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--steel-light);margin-bottom:14px}
+.contact-row{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--slate-border)}
+.contact-row:last-child{border-bottom:none}
+.contact-row-label{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);width:72px;flex-shrink:0;margin-top:2px}
+.contact-row-val{font-size:13px;color:rgba(255,255,255,0.75)}
+.form-wrap{background:var(--white);border:1px solid var(--rule);padding:28px}
+.form-title{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--amber);margin-bottom:18px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.cf-group{margin-bottom:14px}
+.cf-label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;display:block}
+.cf-input{background:var(--offwhite);border:1px solid var(--rule);color:var(--text-primary);padding:10px 14px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s;width:100%}
+.cf-input:focus{border-color:var(--amber)}
+.cf-input::placeholder{color:var(--text-muted)}
+textarea.cf-input{resize:vertical;min-height:100px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-submit{background:var(--amber);color:var(--slate);padding:11px 28px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer;width:100%;margin-top:6px;transition:background 0.2s;font-family:'IBM Plex Sans',sans-serif}
+.cf-submit:hover{background:var(--amber-light)}
+.cf-submit:disabled{opacity:0.6;cursor:not-allowed}
+
+/* TOAST */
+.toast{position:fixed;bottom:32px;right:32px;padding:14px 20px;font-size:13px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;z-index:999;opacity:0;transform:translateY(10px);transition:opacity 0.3s,transform 0.3s;pointer-events:none}
+.toast.success{background:var(--green);color:#fff}
+.toast.error{background:#C0392B;color:#fff}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{background:#111820;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
+.footer-brand{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.footer-links a:hover{color:var(--amber)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.25)}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:40px 20px 0}
+  .hero-inner{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+  .hero-tabs{flex-wrap:wrap}
+  .hero-tab{flex:none;width:50%}
+  section{padding:40px 20px}
+  .scor-wrap{grid-template-columns:1fr 1fr}
+  .certs-grid,.proj-grid,.skills-grid,.contact-grid{grid-template-columns:1fr}
+  .proj-featured{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- EMAILJS CONFIG — replace these 3 values after creating free account at emailjs.com -->
+<script>
+  const EMAILJS_PUBLIC_KEY  = "ZvDeuYm5pV1jcEVd3";   // Account > API Keys
+  const EMAILJS_SERVICE_ID  = "service_r0mld1b";   // Email Services tab
+  const EMAILJS_TEMPLATE_ID = "template_ui6bpcm";  // Email Templates tab
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+</script>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-monogram">SG</div>
+    <div>
+      <div class="nav-name">Shyam Gopal</div>
+      <div class="nav-title">Supply Chain Professional</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#scor">SCOR</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">// Supply Chain &amp; Operations Portfolio</p>
+      <h1>Shyam Sundar<br/>Jayaraman Gopalakrishnan</h1>
+      <p class="hero-sub">MS Engineering Management &middot; Northeastern University &middot; Boston, MA</p>
+      <p class="hero-desc">Supply chain and sourcing professional with experience in strategic sourcing, should-cost modeling, ERP-driven procurement, and category management. Proven across Ford North America and TATA Motors Tier-1 automotive supply chains.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-amber">View Portfolio</a>
+        <a href="#contact" class="btn-ghost">Open to Opportunities</a>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-strip-label">// Key Performance Indicators</div>
+      <div class="kpi-items">
+        <div>
+          <div class="kpi-val">$187K</div>
+          <div class="kpi-label">Cost Savings Identified</div>
+          <div class="kpi-delta">&#8593; Sacha Engineering</div>
+        </div>
+        <div>
+          <div class="kpi-val">98%</div>
+          <div class="kpi-label">On-Time Delivery</div>
+          <div class="kpi-delta">&#8593; 1,200+ POs / year</div>
+        </div>
+        <div>
+          <div class="kpi-val">31%</div>
+          <div class="kpi-label">Compliance Improvement</div>
+          <div class="kpi-delta">&#8593; 50+ vendors managed</div>
+        </div>
+        <div>
+          <div class="kpi-val">19%</div>
+          <div class="kpi-label">Operational Exposure Cut</div>
+          <div class="kpi-delta">&#8593; SAP Ariba rollout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-tabs">
+    <div class="hero-tab active">Strategic Sourcing</div>
+    <div class="hero-tab">Should-Cost Modeling</div>
+    <div class="hero-tab">SAP / Ariba</div>
+    <div class="hero-tab">Demand Planning</div>
+    <div class="hero-tab">SC Analytics</div>
+  </div>
+</div>
+
+<!-- SCOR -->
+<section id="scor" style="background:var(--slate)">
+  <div class="sec-header" style="border-bottom-color:var(--slate-border)">
+    <span class="sec-tag" style="background:rgba(212,133,26,0.15);border-color:rgba(212,133,26,0.3)">SCOR Framework</span>
+    <span class="sec-title" style="color:#fff">Supply Chain Competency Map</span>
+  </div>
+  <div class="scor-wrap">
+    <div class="scor-col">
+      <div class="scor-col-head">Level 1</div>
+      <div class="scor-col-title">Plan</div>
+      <div class="scor-item">Demand &amp; supply planning</div>
+      <div class="scor-item">S&amp;OP process</div>
+      <div class="scor-item">Technology roadmap analysis</div>
+      <div class="scor-item">Risk identification</div>
+      <div class="scor-item">Category management</div>
+      <div class="scor-proficiency"><div class="scor-bar-bg"><div class="scor-bar-fill" style="width:80%"></div></div><span class="scor-pct">80%</span></div>
+    </div>
+    <div class="scor-col">
+      <div class="scor-col-head">Level 1</div>
+      <div class="scor-col-title">Source</div>
+      <div class="scor-item">RFQ development &amp; analysis</div>
+      <div class="scor-item">Should-cost modeling</div>
+      <div class="scor-item">LTA &amp; volume frameworks</div>
+      <div class="scor-item">SAP Ariba / ERP</div>
+      <div class="scor-item">Supplier quote validation</div>
+      <div class="scor-proficiency"><div class="scor-bar-bg"><div class="scor-bar-fill" style="width:95%"></div></div><span class="scor-pct">95%</span></div>
+    </div>
+    <div class="scor-col">
+      <div class="scor-col-head">Level 1</div>
+      <div class="scor-col-title">Make</div>
+      <div class="scor-item">LP production optimisation</div>
+      <div class="scor-item">Six Sigma / DMAIC</div>
+      <div class="scor-item">VA/VE &amp; benchmarking</div>
+      <div class="scor-item">Lean sourcing</div>
+      <div class="scor-item">FMEA / PDCA</div>
+      <div class="scor-proficiency"><div class="scor-bar-bg"><div class="scor-bar-fill" style="width:75%"></div></div><span class="scor-pct">75%</span></div>
+    </div>
+    <div class="scor-col">
+      <div class="scor-col-head">Level 1</div>
+      <div class="scor-col-title">Deliver</div>
+      <div class="scor-item">PO creation &amp; approval</div>
+      <div class="scor-item">OTIF management</div>
+      <div class="scor-item">Logistics SLA tracking</div>
+      <div class="scor-item">Supplier scorecards</div>
+      <div class="scor-item">Periodic business reviews</div>
+      <div class="scor-proficiency"><div class="scor-bar-bg"><div class="scor-bar-fill" style="width:78%"></div></div><span class="scor-pct">78%</span></div>
+    </div>
+    <div class="scor-col">
+      <div class="scor-col-head">Level 1</div>
+      <div class="scor-col-title">Return &amp; Enable</div>
+      <div class="scor-item">Dispute resolution</div>
+      <div class="scor-item">Resiliency planning</div>
+      <div class="scor-item">NDA / GTC negotiation</div>
+      <div class="scor-item">KPI dashboards (Power BI)</div>
+      <div class="scor-item">Data-driven SC decisions</div>
+      <div class="scor-proficiency"><div class="scor-bar-bg"><div class="scor-bar-fill" style="width:70%"></div></div><span class="scor-pct">70%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs" class="certs-section">
+  <div class="sec-header">
+    <span class="sec-tag">Qualifications</span>
+    <span class="sec-title">Certifications &amp; Education</span>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon"><i class="ti ti-award" aria-hidden="true"></i></div>
+      <div class="cert-name">Six Sigma Green Belt</div>
+      <div class="cert-body">DMAIC methodology, process capability analysis, statistical process control, VA/VE, and root cause elimination applied across automotive manufacturing environments.</div>
+      <span class="cert-badge">Active Certification</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><i class="ti ti-refresh" aria-hidden="true"></i></div>
+      <div class="cert-name">Agile Project Management</div>
+      <div class="cert-body">Certified practitioner in Agile frameworks for supply chain project delivery — sprint planning, backlog management, and cross-functional team coordination.</div>
+      <span class="cert-badge">Active Certification</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><i class="ti ti-truck" aria-hidden="true"></i></div>
+      <div class="cert-name">Supply Chain Planning</div>
+      <div class="cert-body">Certified in demand planning, S&amp;OP, inventory optimisation, and integrated business planning frameworks aligned with APICS body of knowledge.</div>
+      <span class="cert-badge">Active Certification</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><i class="ti ti-settings" aria-hidden="true"></i></div>
+      <div class="cert-name">SAP ERP / SAP Ariba</div>
+      <div class="cert-body">Hands-on implementation of SAP MM, PP modules and SAP Ariba for procure-to-pay workflows, supplier setup, PO management, and KPI reporting in Ford Tier-1 environment.</div>
+      <span class="cert-badge">Industry Practice</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+      <div class="cert-name">MS Engineering Management</div>
+      <div class="cert-body">Northeastern University, Boston — expected December 2026. Focus on operations strategy, data analytics, systems engineering, and technology management.</div>
+      <span class="cert-badge ip">In Progress &middot; Dec 2026</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><i class="ti ti-tool" aria-hidden="true"></i></div>
+      <div class="cert-name">BE Mechanical Engineering</div>
+      <div class="cert-body">Amrita University, Coimbatore, India — May 2023. Foundation in thermodynamics, manufacturing processes, materials science, and industrial engineering.</div>
+      <span class="cert-badge">Completed &middot; May 2023</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--white)">
+  <div class="sec-header">
+    <span class="sec-tag">Selected Work</span>
+    <span class="sec-title">Projects &amp; Case Studies</span>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-featured">
+      <div>
+        <div class="proj-tag">// Flagship &middot; Full-Stack Platform &middot; In Development</div>
+        <div class="proj-title">DeepSKAI &mdash; Autonomous SC Intelligence Platform</div>
+        <p class="proj-desc">AI-driven supply chain intelligence platform with a five-stage decision pipeline. Features dual client/admin portals, JWT authentication, real-time demand forecasting, and supplier risk monitoring. Informed by partner platform evaluation (SyncFab, Gravity, BenchMax) during NexStratus internship.</p>
+        <div class="proj-metrics">
+          <div><div class="pm-val">34.3%</div><div class="pm-label">Target Delay Reduction</div></div>
+          <div><div class="pm-val">17.8%</div><div class="pm-label">Logistics Failure Cut</div></div>
+          <div><div class="pm-val">5-Stage</div><div class="pm-label">Decision Pipeline</div></div>
+        </div>
+      </div>
+      <div class="proj-stack">
+        <div class="proj-stack-label">// Tech Stack</div>
+        <span class="tech-pill">React 19</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express</span><span class="tech-pill">JWT Auth</span><span class="tech-pill">Vite</span><span class="tech-pill">REST API</span><span class="tech-pill">GitHub</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tag">// Jan 2025 &ndash; Apr 2025 &middot; Python &middot; LP Optimisation</div>
+      <div class="proj-title">Production Planning Optimization System</div>
+      <p class="proj-desc">Cost optimisation and linear programming models using Python PuLP and LINGO across 9 manufacturing scenarios. Analyzed 12-week supply planning horizons with demand variability — schedules demonstrated 23% theoretical cost reduction.</p>
+      <div class="proj-metrics" style="margin-top:14px">
+        <div><div class="pm-val">9</div><div class="pm-label">Mfg Scenarios</div></div>
+        <div><div class="pm-val">23%</div><div class="pm-label">Cost Reduction</div></div>
+        <div><div class="pm-val">12-wk</div><div class="pm-label">Planning Horizon</div></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tag">// Sep 2025 &ndash; Dec 2025 &middot; Tableau &middot; SQL</div>
+      <div class="proj-title">Regional Livability Analytics Dashboard</div>
+      <p class="proj-desc">Analytics solution processing 50,000+ records across 150+ regions using Tableau and SQL. Developed KPI dashboards and data visualisations to support strategic stakeholder decision making.</p>
+      <div class="proj-metrics" style="margin-top:14px">
+        <div><div class="pm-val">50K+</div><div class="pm-label">Records Processed</div></div>
+        <div><div class="pm-val">150+</div><div class="pm-label">Regions Covered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="sec-header">
+    <span class="sec-tag">Career History</span>
+    <span class="sec-title">Professional Experience</span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-header">
+        <div>
+          <div class="tl-company">NexStratus</div>
+          <div class="tl-role">Product Strategy Intern</div>
+          <div class="tl-tier">Cary, North Carolina</div>
+        </div>
+        <div class="tl-period">Jan 2026 &ndash; Jun 2026</div>
+      </div>
+      <ul class="tl-points">
+        <li>Evaluated partner platforms (SyncFab, Gravity, BenchMax) to design data modeling and integration frameworks for DeepSKAI</li>
+        <li>Informed sourcing strategy, KPI development, and cost management improvements through platform analysis</li>
+        <li>Analyzed demand and supply planning signals across transportation workflows targeting 34.3% delay reduction</li>
+        <li>Built milestone tracking and process roadmap frameworks for SLA risk detection</li>
+        <li>Collaborated with cross-functional engineering teams using data-driven decision making</li>
+        <li>Reduced logistics failure rate by 17.8% through process roadmap and risk detection frameworks</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-header">
+        <div>
+          <div class="tl-company">Sacha Engineering Pvt. Ltd.</div>
+          <div class="tl-role">Supply Chain and Operations Analyst</div>
+          <div class="tl-tier">Ford North America Tier-1 Supplier &middot; Chennai, India</div>
+        </div>
+        <div class="tl-period">Dec 2023 &ndash; Jul 2024</div>
+      </div>
+      <ul class="tl-points">
+        <li>Owned end-to-end RFQ process for capital manufacturing equipment; managed 1,200+ POs annually at 98% on-time delivery</li>
+        <li>Identified $187K in savings via should-cost models, supplier quote analysis, and competitive resourcing</li>
+        <li>Structured LTA frameworks to secure long-term supply commitments with strategic vendors</li>
+        <li>Negotiated NDAs, GTCs, and Piece Price Agreements across 50+ suppliers before business initiation</li>
+        <li>Managed category management including market analysis, technology roadmap monitoring, and cost modeling</li>
+        <li>Improved vendor compliance 31% and lead times 23% via Six Sigma, VA/VE, scorecards, and PBRs</li>
+        <li>Led SAP Ariba ERP implementation achieving 19% reduction in operational exposure</li>
+        <li>Developed Power BI KPI dashboards; implemented resiliency strategies across commodity categories</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-header">
+        <div>
+          <div class="tl-company">Devendra Autocom Pvt. Ltd.</div>
+          <div class="tl-role">Supply Chain Analytics Intern</div>
+          <div class="tl-tier">TATA Motors Tier-1 Supplier &middot; Chennai, India</div>
+        </div>
+        <div class="tl-period">Jun 2022 &ndash; Jul 2022</div>
+      </div>
+      <ul class="tl-points single">
+        <li>Coordinated demand planning and replenishment optimisation, reducing lead times 23% via MRP-driven sourcing strategies</li>
+        <li>Maintained SAP ERP data for 12 vendors to support supplier performance tracking and KPI reporting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--slate)">
+  <div class="sec-header" style="border-bottom-color:var(--slate-border)">
+    <span class="sec-tag" style="background:rgba(212,133,26,0.15);border-color:rgba(212,133,26,0.3)">Technical Proficiencies</span>
+    <span class="sec-title" style="color:#fff">Skills &amp; Tools</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-label">// Strategic Sourcing &amp; Procurement</div>
+      <div class="skill-row"><span class="skill-name">RFQ Development &amp; Should-Cost Modeling</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95%</span></div></div>
+      <div class="skill-row"><span class="skill-name">LTA / Volume Frameworks</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90%</span></div></div>
+      <div class="skill-row"><span class="skill-name">NDA / GTC Contract Negotiation</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Category Management &amp; TCO</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Supplier Scorecards &amp; PBRs</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90%</span></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">// Data &amp; Analytics</div>
+      <div class="skill-row"><span class="skill-name">Python (PuLP, Pandas, Optimization)</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div><span class="skill-pct">82%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Power BI</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Tableau</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85%</span></div></div>
+      <div class="skill-row"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div><span class="skill-pct">75%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Advanced Excel / VBA / Solver</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90%</span></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">// Enterprise Systems</div>
+      <div class="skill-row"><span class="skill-name">SAP ERP (MM / PP)</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88%</span></div></div>
+      <div class="skill-row"><span class="skill-name">SAP Ariba</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85%</span></div></div>
+      <div class="skill-row"><span class="skill-name">SAP Material Management</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div><span class="skill-pct">82%</span></div></div>
+      <div class="skill-row"><span class="skill-name">MRP Systems</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80%</span></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">// Methodologies &amp; Frameworks</div>
+      <div class="skill-row"><span class="skill-name">Six Sigma Green Belt / DMAIC</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88%</span></div></div>
+      <div class="skill-row"><span class="skill-name">SCOR Framework</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div><span class="skill-pct">78%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Lean Sourcing / VA/VE</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div><span class="skill-pct">82%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Agile Project Management</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80%</span></div></div>
+      <div class="skill-row"><span class="skill-name">Supply Chain Planning</span><div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:83%"></div></div><span class="skill-pct">83%</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="sec-header">
+    <span class="sec-tag">Let's Connect</span>
+    <span class="sec-title">Get in Touch</span>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-label">// Availability &amp; Status</div>
+      <div class="contact-row"><span class="contact-row-label">Status</span><span class="contact-row-val">Actively seeking full-time roles</span></div>
+      <div class="contact-row"><span class="contact-row-label">Available</span><span class="contact-row-val">December 2026 &middot; MS graduation</span></div>
+      <div class="contact-row"><span class="contact-row-label">Location</span><span class="contact-row-val">Boston, MA &mdash; open nationwide</span></div>
+      <div class="contact-row"><span class="contact-row-label">Focus</span><span class="contact-row-val">Supply Chain, Sourcing, Operations</span></div>
+      <div class="contact-row"><span class="contact-row-label">Email</span><span class="contact-row-val" style="font-size:11px">jayaramangopalakri.s@northeastern.edu</span></div>
+      <div class="contact-row"><span class="contact-row-label">LinkedIn</span><span class="contact-row-val">linkedin.com/in/shyam-sundar-g</span></div>
+      <div style="margin-top:20px"><a href="Shyam_SCM.pdf" download class="btn-amber">Download Resume</a></div>
+    </div>
+    <div>
+      <div class="form-wrap">
+        <div class="form-title">// Send a Message</div>
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label" for="cf-name">Your Name</label>
+            <input class="cf-input" type="text" id="cf-name" placeholder="Jane Smith" required/>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label" for="cf-email">Email Address</label>
+            <input class="cf-input" type="email" id="cf-email" placeholder="jane@company.com" required/>
+          </div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cf-company">Company / Role</label>
+          <input class="cf-input" type="text" id="cf-company" placeholder="e.g. Tesla &mdash; Supply Chain Manager"/>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cf-subject">Subject</label>
+          <input class="cf-input" type="text" id="cf-subject" placeholder="Opportunity / Collaboration / General"/>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cf-message">Message</label>
+          <textarea class="cf-input" id="cf-message" placeholder="Tell me about the role or how I can help..." required></textarea>
+        </div>
+        <button class="cf-submit" id="cf-btn" onclick="sendEmail()">Send Message &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Shyam Gopal // Supply Chain Portfolio</div>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/shyam-sundar-g" target="_blank">LinkedIn</a>
+    <a href="https://github.com/" target="_blank">GitHub</a>
+    <a href="Shyam_SCM.pdf" download>Resume</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Shyam Sundar J.G.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => { t.className = 'toast'; }, 4000);
+}
+
+function sendEmail() {
+  const name    = document.getElementById('cf-name').value.trim();
+  const email   = document.getElementById('cf-email').value.trim();
+  const company = document.getElementById('cf-company').value.trim();
+  const subject = document.getElementById('cf-subject').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+  const btn     = document.getElementById('cf-btn');
+
+  if (!name || !email || !message) {
+    showToast('Please fill in name, email, and message.', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    from_name:    name,
+    from_email:   email,
+    company:      company || 'Not specified',
+    subject:      subject || 'Portfolio inquiry',
+    message:      message,
+    reply_to:     email,
+  })
+  .then(() => {
+    showToast('Message sent! I will get back to you shortly.', 'success');
+    ['cf-name','cf-email','cf-company','cf-subject','cf-message'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    btn.disabled = false;
+    btn.textContent = 'Send Message →';
+  })
+  .catch((err) => {
+    console.error('EmailJS error:', err);
+    showToast('Something went wrong. Please email me directly.', 'error');
+    btn.disabled = false;
+    btn.textContent = 'Send Message →';
+  });
+}
+</script>
+</body>
+</html>
